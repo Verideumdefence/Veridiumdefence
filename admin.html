@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08130f">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin dashboard — Veridium Defence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="admin-header"><a class="brand" href="index.html" aria-label="Veridium Defence home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M18 3 31 8v9c0 8-5.3 13-13 16C10.3 30 5 25 5 17V8l13-5Z" stroke="currentColor" stroke-width="2"/><path d="m12 18 4 4 8-9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">VERIDIUM <span>DEFENCE</span></span></a><span class="admin-badge"><i></i> PRIVATE ADMIN</span></header>
+  <main class="admin-main">
+    <section class="auth-card" id="auth-card" aria-live="polite"><div class="auth-mark" aria-hidden="true">✓</div><p class="eyebrow eyebrow-dark">VERIDIUM DEFENCE</p><h1 id="auth-title">Admin dashboard</h1><p class="auth-intro" id="auth-intro">Sign in to view website activity.</p>
+      <form id="setup-form" hidden><label>Create admin password<input name="password" type="password" minlength="12" autocomplete="new-password" placeholder="At least 12 characters" required></label><label>Confirm password<input name="confirm" type="password" minlength="12" autocomplete="new-password" placeholder="Enter it again" required></label><button class="button button-primary" type="submit">Create password <span aria-hidden="true">→</span></button><p class="auth-hint">The password is stored as a salted hash on this server. Save it somewhere safe.</p></form>
+      <form id="login-form" hidden><label>Admin password<input name="password" type="password" autocomplete="current-password" placeholder="Your admin password" required></label><button class="button button-primary" type="submit">Sign in <span aria-hidden="true">→</span></button></form>
+      <p class="auth-error" id="auth-message" role="status" aria-live="polite" hidden></p>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="dashboard-title"><div><p class="eyebrow eyebrow-dark">WEBSITE ACTIVITY</p><h1>Dashboard</h1><p>Review traffic, follow up enquiries and moderate client feedback.</p></div><button class="button button-outline" id="logout-button" type="button">Sign out <span aria-hidden="true">↗</span></button></div>
+      <div class="stats-grid"><article class="stat-card"><span>UNIQUE SESSIONS TODAY</span><strong id="stat-visitors">—</strong><small>Browser sessions, counted once per day</small></article><article class="stat-card"><span>PAGE VIEWS TODAY</span><strong id="stat-pageviews">—</strong><small>Homepage and review page views</small></article><article class="stat-card"><span>TOTAL ENQUIRIES</span><strong id="stat-inquiries">—</strong><small>Saved through the enquiry form</small></article><article class="stat-card stat-highlight"><span>REVIEWS TO CHECK</span><strong id="stat-pending">—</strong><small>Waiting for your approval</small></article></div>
+      <section class="panel traffic-panel"><div class="panel-heading"><div><p class="eyebrow eyebrow-dark">LAST 14 DAYS</p><h2>Visitor sessions</h2></div><span class="panel-legend"><i></i> Unique browser sessions</span></div><div class="traffic-chart" id="traffic-chart" aria-label="Visitor sessions over the last 14 days"></div></section>
+      <section class="panel records-panel"><div class="panel-heading records-heading"><div><p class="eyebrow eyebrow-dark">INBOX & MODERATION</p><h2>Manage website activity</h2></div><button class="button button-outline refresh-button" id="refresh-button" type="button">Refresh data <span aria-hidden="true">↻</span></button></div><p class="admin-message" id="admin-message" role="status" aria-live="polite" hidden></p>
+        <div class="dashboard-filters"><label>Search<input id="filter-search" type="search" placeholder="Name, email, company or text"></label><label>From<input id="filter-from" type="date"></label><label>To<input id="filter-to" type="date"></label><label>Enquiry status<select id="filter-inquiry-status"><option value="">All enquiries</option><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select></label><label>Review status<select id="filter-review-status"><option value="">All reviews</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></label><button class="button button-primary filter-button" id="apply-filters" type="button">Apply filters</button></div>
+        <div class="records-columns"><section class="record-section"><div class="record-title"><h3>Enquiries</h3><span id="inquiry-count">0</span></div><div class="table-wrap"><table><thead><tr><th>Contact</th><th>Company / need</th><th>Received</th><th>Status</th><th>Actions</th></tr></thead><tbody id="inquiries-table"><tr><td colspan="5" class="empty-row">Loading enquiries…</td></tr></tbody></table></div></section>
+          <section class="record-section"><div class="record-title"><h3>Client reviews</h3><span id="review-count">0</span></div><div class="reviews-admin-list" id="reviews-admin-list"><p class="empty-row">Loading reviews…</p></div></section></div>
+      </section>
+      <p class="admin-footnote">Visitor tracking uses a temporary browser session ID. IP addresses and browser details are not stored. Enquiry details and submitted reviews are kept in the local database until you delete them.</p>
+    </section>
+  </main>
+</body>
+</html>
